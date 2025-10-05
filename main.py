@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, HTTPException
 from models import Final
 import csv
 import re
@@ -29,7 +29,10 @@ def load_data():
                 notes += "Treble (League title, FA Cup and Champions League). "
             finals[row[0].split('–')[1]] = Final(
                 year=row[0],
-                winner=re.sub(r'\s+', ' ', re.sub(r"[*,†,‡,§,#]", "", winner)).strip(),
+                winner=re.sub(
+                    r'\s+', ' ',
+                    re.sub(r"[*,†,‡,§,#]", "", winner)
+                ).strip(),
                 runner_up=row[3],
                 score=re.sub(r"[*,†,‡,§,#]", "", score).strip(),
                 notes=notes.strip(),

@@ -1,5 +1,7 @@
 # FA Cup Finals API
 
+[![Flake-8](https://github.com/costa365/fa-cup-finals/actions/workflows/flake8-lint.yml/badge.svg)](https://github.com/marketplace/actions/flake8-action)
+
 A FastAPI-based REST API serving historical data about FA Cup Finals from 1872 to present.
 
 ## Features

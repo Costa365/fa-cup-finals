@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 
+
 class Final(BaseModel):
     year: str
     winner: str
