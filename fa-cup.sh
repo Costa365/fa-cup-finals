@@ -141,8 +141,3 @@ printf "%b" "${BOX_COLOR}${BL}"
 printf "%b" "${BOX_COLOR}"
 draw_hline "$inner_width"
 printf "%b\n" "${BR}${RESET}"
-
-# trailing notes (outside the box)
-if [[ -n "$notes" ]]; then
-  printf "\n%bNote:%b %s\n" "${NOTE_COLOR}${BOLD}" "${RESET}" "${notes}"
-fi

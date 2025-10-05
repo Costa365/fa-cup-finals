@@ -16,15 +16,17 @@ def load_data():
             winner = row[1]
             score = row[2]
             if '*' in score:
-                notes += "After Extra Time. "
+                notes += "AET. "
+            if '*' in row[6]:
+                notes += "Reply - AET. "
             if '†' in score:
-                notes += "Match decided via a penalty shoot-out after extra time. "
+                notes += "Penalties AET. "
             if '‡' in winner:
-                notes += "Double (League title and FA Cup). "
+                notes += "Double (League title). "
             if '§' in winner:
-                notes += "Treble (League title, FA Cup and League Cup). "
+                notes += "Treble (League title & League Cup). "
             if '#' in winner:
-                notes += "Treble (League title, FA Cup and European Cup/Champions League). "
+                notes += "Treble (League title, FA Cup and Champions League). "
             finals[row[0].split('–')[1]] = Final(
                 year=row[0],
                 winner=re.sub(r'\s+', ' ', re.sub(r"[*,†,‡,§,#]", "", winner)).strip(),
@@ -33,7 +35,7 @@ def load_data():
                 notes=notes.strip(),
                 venue=row[4],
                 attendance=row[5],
-                replay_score=row[6].replace(' [R]', '').replace(' *', ''),
+                replay_score=row[6].replace(' (R)', '').replace(' *', ''),
                 replay_venue=row[7],
                 replay_attendance=row[8]
             )
